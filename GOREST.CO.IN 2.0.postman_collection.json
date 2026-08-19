@@ -1,0 +1,582 @@
+{
+  "info": {
+    "_postman_id": "bcae648f-6c7d-40df-a213-0a0f1fa18218",
+    "name": "GOREST.CO.IN 2.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53885400",
+    "_collection_link": "https://go.postman.co/collection/53885400-bcae648f-6c7d-40df-a213-0a0f1fa18218?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "/public/v2/users",
+      "item": [
+        {
+          "name": "positive flow",
+          "item": [
+            {
+              "name": "create user and delete",
+              "item": [
+                {
+                  "name": "create user with valid data",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "// Parse response body",
+                          "const jsonData = pm.response.json();",
+                          "",
+                          "// 1. Assert status code is 201",
+                          "pm.test(\"Status code is 201\", function () {",
+                          "    pm.response.to.have.status(201);",
+                          "});",
+                          "",
+                          "// 2. Assert `id` exists and is a number",
+                          "pm.test(\"id exists and is a number\", function () {",
+                          "    pm.expect(jsonData).to.have.property(\"id\");",
+                          "    pm.expect(jsonData.id).to.be.a(\"number\");",
+                          "});",
+                          "",
+                          "// 3. Assert `name` exists, is a string, and equals iteration data",
+                          "pm.test(\"name exists, is a string, and matches iteration data\", function () {",
+                          "    pm.expect(jsonData).to.have.property(\"name\");",
+                          "    pm.expect(jsonData.name).to.be.a(\"string\");",
+                          "    pm.expect(jsonData.name).to.eql(pm.iterationData.get(\"name\"));",
+                          "});",
+                          "",
+                          "// 4. Assert `email` exists, is a string, and equals iteration data",
+                          "pm.test(\"email exists, is a string, and matches iteration data\", function () {",
+                          "    pm.expect(jsonData).to.have.property(\"email\");",
+                          "    pm.expect(jsonData.email).to.be.a(\"string\");",
+                          "    pm.expect(jsonData.email).to.eql(pm.iterationData.get(\"email\"));",
+                          "});",
+                          "",
+                          "// 5. Assert `gender` exists, is a string, and equals iteration data",
+                          "pm.test(\"gender exists, is a string, and matches iteration data\", function () {",
+                          "    pm.expect(jsonData).to.have.property(\"gender\");",
+                          "    pm.expect(jsonData.gender).to.be.a(\"string\");",
+                          "    pm.expect(jsonData.gender).to.eql(pm.iterationData.get(\"gender\"));",
+                          "});",
+                          "",
+                          "// 6. Assert `status` exists, is a string, and equals iteration data",
+                          "pm.test(\"status exists, is a string, and matches iteration data\", function () {",
+                          "    pm.expect(jsonData).to.have.property(\"status\");",
+                          "    pm.expect(jsonData.status).to.be.a(\"string\");",
+                          "    pm.expect(jsonData.status).to.eql(pm.iterationData.get(\"status\"));",
+                          "});",
+                          "",
+                          "// Save returned id to environment variable",
+                          "pm.environment.set(\"user_id\", jsonData.id);"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    },
+                    {
+                      "listen": "prerequest",
+                      "script": {
+                        "exec": [
+                          ""
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"name\": \"{{name}}\",\n    \"email\": \"{{email}}\",\n    \"gender\": \"{{gender}}\",\n    \"status\": \"{{status}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "https://{{base_url}}/public/v2/users",
+                      "protocol": "https",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "public",
+                        "v2",
+                        "users"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "get user data",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "var jsonData = pm.response.json();",
+                          "",
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});",
+                          "",
+                          "pm.test(\"User name check\", function () {",
+                          "    pm.expect(jsonData.name).to.eql(pm.iterationData.get(\"name\"));",
+                          "});",
+                          "",
+                          "pm.test(\"User email check\", function () {",
+                          "    pm.expect(jsonData.email).to.eql(pm.iterationData.get(\"email\"));",
+                          "});",
+                          "",
+                          "pm.test(\"User gender check\", function () {",
+                          "    pm.expect(jsonData.gender).to.eql(pm.iterationData.get(\"gender\"));",
+                          "});",
+                          "",
+                          "pm.test(\"User status check\", function () {",
+                          "    pm.expect(jsonData.status).to.eql(pm.iterationData.get(\"status\"));",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    },
+                    {
+                      "listen": "prerequest",
+                      "script": {
+                        "packages": {},
+                        "type": "text/javascript"
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "https://{{base_url}}/public/v2/users/{{user_id}}",
+                      "protocol": "https",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "public",
+                        "v2",
+                        "users",
+                        "{{user_id}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "send duplicated user data",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "var jsonData = pm.response.json();",
+                          "",
+                          "pm.test(\"Status code is 422\", function () {",
+                          "    pm.response.to.have.status(422);",
+                          "});",
+                          "",
+                          "pm.test(\"field check\", function () {",
+                          "    pm.expect(jsonData[0].field).to.eql(\"email\");",
+                          "});",
+                          "",
+                          "pm.test(\"message check\", function () {",
+                          "    pm.expect(jsonData[0].message).to.eql(\"has already been taken\");",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    },
+                    {
+                      "listen": "prerequest",
+                      "script": {
+                        "exec": [],
+                        "type": "text/javascript"
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"name\": \"{{name}}\",\n    \"email\": \"{{email}}\",\n    \"gender\": \"{{gender}}\",\n    \"status\": \"{{status}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "https://{{base_url}}/public/v2/users",
+                      "protocol": "https",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "public",
+                        "v2",
+                        "users"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "delete user",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code is 204\", function () {",
+                          "    pm.response.to.have.status(204);",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "DELETE",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"name\": \"rhoTest1234\",\n    \"email\": \"rhoTest1234NEW123@test123.pl\",\n    \"gender\": \"male\",\n    \"status\": \"active\"\n}"
+                    },
+                    "url": {
+                      "raw": "https://{{base_url}}/public/v2/users/{{user_id}}",
+                      "protocol": "https",
+                      "host": [
+                        "{{base_url}}"
+                      ],
+                      "path": [
+                        "public",
+                        "v2",
+                        "users",
+                        "{{user_id}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "let name = \"Testrho\";",
+                  "let email = \"Email123@test454.pl\";",
+                  "let gender = \"male\";",
+                  "let status = \"active\";",
+                  "",
+                  "let modified_name = \"name_modified\";",
+                  "let modified_gender = \"female\";",
+                  "let modified_status = \"inactive\";",
+                  "",
+                  "pm.environment.set(\"name\", name);",
+                  "pm.environment.set(\"email\", email);",
+                  "pm.environment.set(\"gender\", gender);",
+                  "pm.environment.set(\"status\", status);",
+                  "",
+                  "pm.environment.set(\"modified_name\", modified_name);",
+                  "pm.environment.set(\"modified_gender\", modified_gender);",
+                  "pm.environment.set(\"modified_status\", modified_status);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "negative flow",
+          "item": [
+            {
+              "name": "users collection endpoint - invalid method",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {",
+                      "    pm.response.to.have.status(404);",
+                      "});",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"{{name}}\",\n    \"email\": \"{{email}}\",\n    \"gender\": \"{{gender}}\",\n    \"status\": \"{{status}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://{{base_url}}/public/v2/users",
+                  "protocol": "https",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "public",
+                    "v2",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create user without authentication",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "// Parse response body",
+                      "const jsonData = pm.response.json();",
+                      "",
+                      "",
+                      "pm.test(\"Status code is 401\", function () {",
+                      "    pm.response.to.have.status(401);",
+                      "});",
+                      "",
+                      "pm.test(\"Message is 'Authentication failed'\", function () {",
+                      "    pm.expect(jsonData.message).to.eql(\"Authentication failed\");",
+                      "    });"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"{{name}}\",\n    \"email\": \"{{email}}\",\n    \"gender\": \"{{gender}}\",\n    \"status\": \"{{status}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://{{base_url}}/public/v2/users",
+                  "protocol": "https",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "public",
+                    "v2",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create user without email",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const jsonData = pm.response.json();",
+                      "",
+                      "pm.test(\"Status code is 422\", function () {",
+                      "    pm.response.to.have.status(422);",
+                      "});",
+                      "",
+                      "pm.test(\"field check\", function () {",
+                      "    pm.expect(jsonData[0].field).to.eql(\"email\");",
+                      "});",
+                      "",
+                      "pm.test(\"message check\", function () {",
+                      "    pm.expect(jsonData[0].message).to.eql(\"can't be blank\");",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"{{name}}\",\n    \"gender\": \"{{gender}}\",\n    \"status\": \"{{status}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://{{base_url}}/public/v2/users",
+                  "protocol": "https",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "public",
+                    "v2",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "/public/v2/posts",
+      "item": []
+    },
+    {
+      "name": "/public/v2/comments",
+      "item": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}

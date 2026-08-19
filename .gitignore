@@ -1,0 +1,9 @@
+# Local secrets and temporary files
+.env
+*.env
+secrets/
+New Text Document.txt
+
+# Workshop source materials — not part of the submission
+Postman_Workshop 2.pptx
+homework.txt

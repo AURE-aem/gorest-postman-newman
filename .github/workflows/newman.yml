@@ -1,0 +1,31 @@
+name: Newman API tests
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install Newman
+        run: npm install -g newman
+
+      - name: Run Postman collection
+        env:
+          GOREST_TOKEN: ${{ secrets.GOREST_TOKEN }}
+        run: >
+          newman run "GOREST.CO.IN 2.0.postman_collection.json"
+          -e "QA.postman_environment.json"
+          -d "users_data.json"
+          --env-var "token=$GOREST_TOKEN"
+

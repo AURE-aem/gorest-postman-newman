@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Test User A",
+    "email": "test_user_a_1001@fake.com",
+    "gender": "female",
+    "status": "active"
+  },
+  {
+    "name": "Test User B",
+    "email": "test_user_b_1002@fake.com",
+    "gender": "male",
+    "status": "active"
+  },
+  {
+    "name": "Test User C",
+    "email": "test_user_c_1003@fake.com",
+    "gender": "female",
+    "status": "inactive"
+  }
+]
